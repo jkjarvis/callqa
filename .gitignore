@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Never commit real audio, transcripts or reports produced from real data.
+callqa-report/
+reports/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.spectrogram.png
+data/
+samples/

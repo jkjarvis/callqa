@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "callqa"
+version = "0.1.0"
+description = "Quality checks for call-centre and conversational speech datasets: format, bandwidth, clipping, SNR, DNSMOS, duplicates, transcripts, WER."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "callqa contributors" }]
+keywords = ["speech", "audio", "dataset", "quality", "snr", "dnsmos", "wer", "asr", "call-center"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+    "rich>=13.0",
+    "webrtcvad-wheels>=2.0.11",
+]
+
+[project.optional-dependencies]
+mos = ["onnxruntime>=1.15"]
+plot = ["matplotlib>=3.5"]
+all = ["onnxruntime>=1.15", "matplotlib>=3.5"]
+dev = ["pytest>=7", "jiwer>=3.0", "onnxruntime>=1.15", "matplotlib>=3.5"]
+
+[project.scripts]
+callqa = "callqa.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jkjarvis/callqa"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
